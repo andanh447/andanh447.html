@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHADOWROCKET BY ANDANH447</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyan: { 400: '#22d3ee', 500: '#06b6d4' },
+                        pink: { 500: '#ec4899', 600: '#db2777' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Tuỳ chỉnh -->
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #050510;
+            min-height: 100vh;
+            color: #e4e4e7;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* --- 1. MÀN HÌNH CHÀO MỪNG (INTRO SPLASH) --- */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            /* Tự động mờ đi và biến mất sau 7 giây */
+            animation: fadeOutIntro 1s ease-in-out 7s forwards;
+        }
+        @keyframes fadeOutIntro {
+            0% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+        .marquee-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: center;
+        }
+        .marquee-text {
+            white-space: nowrap;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.5);
+            /* Chạy từ phải qua trái */
+            animation: scrollMarquee 12s linear infinite;
+            position: absolute;
+            left: 100%;
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-150vw); } /* Chạy tuốt ra ngoài rìa trái */
+        }
+        /* Hiệu ứng lấp lánh (Sparkles) đính kèm trên chữ */
+        .sparkle {
+            position: absolute;
+            width: 6px; height: 6px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 3px white, 0 0 20px 5px cyan;
+            animation: twinkle 1s infinite alternate ease-in-out;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* --- 2. KHUNG VIỀN RGB VÔ CỰC --- */
+        .rgb-border {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            padding: 6px;
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff00ff, #ff0000);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: gradient-move 3s linear infinite;
+        }
+        @keyframes gradient-move {
+            0% { background-position: 100% 0%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* --- 3. SÓNG ÂM TRÁI TIM --- */
+        .sonar-wave {
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: sonar 2s linear infinite;
+        }
+        .sonar-wave:nth-child(2) { animation-delay: 0.6s; }
+        .sonar-wave:nth-child(3) { animation-delay: 1.2s; }
+        @keyframes sonar {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* --- 4. RỒNG & MÈO BAY 360 ĐỘ --- */
+        @keyframes fly-360 {
+            0% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
+            25% { transform: translateX(0vw) translateY(-15vh) scale(0.25) scaleX(-1); z-index: 1; opacity: 0.2; }
+            49.9% { transform: translateX(65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
+            50% { transform: translateX(65vw) translateY(5vh) scale(0.6) scaleX(1); z-index: 50; opacity: 0.5; }
+            75% { transform: translateX(0vw) translateY(20vh) scale(3.5) scaleX(1); z-index: 50; opacity: 1; }
+            99.9% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(1); z-index: 50; opacity: 0.5; }
+            100% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
+        }
+        .animate-360 {
+            animation: fly-360 8s linear infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes cat-ride {
+            0% { transform: translate(-20%, 0) rotate(-5deg); }
+            100% { transform: translate(-20%, -20px) rotate(5deg); }
+        }
+        @keyframes rgb-hue-rotate {
+            0% { filter: sepia(0.3) saturate(8) hue-rotate(0deg); }
+            100% { filter: sepia(0.3) saturate(8) hue-rotate(360deg); }
+        }
+        .golden-cat-dragon {
+            animation: rgb-hue-rotate 3s linear infinite;
+        }
+
+        /* --- 5. CHỮ GRADIENT RGB CHẠY NGANG --- */
+        .title-gradient {
+            background: linear-gradient(90deg, #ff0000, #ff5a00, #ff9a00, #ffce00, #ffe800, #a8ff00, #00ff00, #00ff8a, #00ffd2, #00baff, #005aff, #4200ff, #9c00ff, #ff00e4, #ff005a, #ff0000, #ff5a00, #ff9a00);
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            animation: gradient-move 5s linear infinite;
+        }
+        .title-glow {
+            font-family: 'Montserrat', sans-serif;
+            color: #00e5ff;
+            filter: blur(25px);
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-white relative w-full h-screen flex">
+
+    <!-- 0. MÀN HÌNH CHÀO MỪNG (Sẽ tự biến mất sau 7s) -->
+    <div id="intro-screen">
+        <div class="marquee-container">
+            <div class="marquee-text">
+                WELCOME URL PREMIUM SHADOW
+                <!-- Các đốm sáng lấp lánh đính trên chữ -->
+                <div class="sparkle" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+                <div class="sparkle" style="top: 80%; left: 25%; animation-delay: 0.3s;"></div>
+                <div class="sparkle" style="top: 20%; left: 50%; animation-delay: 0.6s;"></div>
+                <div class="sparkle" style="top: 90%; left: 75%; animation-delay: 0.2s;"></div>
+                <div class="sparkle" style="top: 40%; left: 95%; animation-delay: 0.8s;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. VIỀN RGB -->
+    <div class="rgb-border"></div>
+
+    <!-- 2. CANVAS BẦU TRỜI SAO -->
+    <canvas id="particleCanvas" class="fixed inset-0 z-0 pointer-events-none opacity-80"></canvas>
+
+    <!-- 3. NÚT MENU HAMBURGER -->
+    <button onclick="document.getElementById('sidebar').classList.remove('-translate-x-full')" class="fixed top-6 left-6 z-[80] text-white hover:text-cyan-400 transition bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 shadow-[0_0_15px_rgba(0,255,255,0.3)]">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+
+    <!-- 4. SIDEBAR HỖ TRỢ (KÍNH MỜ) -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-screen z-[90] w-[360px] bg-black/70 backdrop-blur-[25px] border-r border-white/10 flex flex-col p-6 shadow-[0_0_40px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-in-out -translate-x-full overflow-y-auto">
+        <!-- Nút Đóng -->
+        <div class="mb-2 flex justify-end">
+            <button onclick="document.getElementById('sidebar').classList.add('-translate-x-full')" class="text-white/60 hover:text-white transition bg-white/10 p-2 rounded-lg hover:bg-white/20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <h2 class="text-center text-white text-xl font-bold tracking-[0.2em] mb-6">HỖ TRỢ</h2>
+
+        <!-- Trái tim sóng âm & Hotline -->
+        <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+            <div class="sonar-wave"></div>
+            <div class="sonar-wave"></div>
+            <div class="sonar-wave"></div>
+            <span class="text-5xl relative z-10 drop-shadow-[0_0_15px_rgba(255,215,0,0.8)]">💛</span>
+        </div>
+        <div class="text-center mb-8">
+            <p class="text-white/70 text-xs tracking-widest font-bold mb-1">SỐ HOTLINE</p>
+            <p class="text-white text-3xl font-black drop-shadow-[0_0_15px_rgba(255,255,255,1)]">0901894517</p>
+        </div>
+
+        <!-- MODULE 1: ALL PREMIUM BY ANDANH447 -->
+        <div class="bg-gradient-to-br from-pink-900/40 to-black/40 rounded-xl p-5 border border-pink-500/30 mb-6 shadow-[0_0_20px_rgba(236,72,153,0.15)]">
+            <h3 class="text-pink-400 font-black text-sm tracking-widest mb-4 uppercase text-center border-b border-pink-500/30 pb-2">ALL PREMIUM BY ANDANH447</h3>
+            <div class="flex flex-col gap-4 mt-2">
+                <a href="shadowrocket://add/url?url=https%3A%2F%2Ftestshadowrocketandanh447.ipxs4427.workers.dev%2F" class="text-white hover:text-pink-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
+                    <span class="text-xl">🚀</span> Thêm vào Shadowrocket
+                </a>
+                <a href="https://testshadowrocketandanh447.ipxs4427.workers.dev/" target="_blank" class="text-white hover:text-pink-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
+                    <span class="text-xl">🔗</span> Mở Link Gốc
+                </a>
+            </div>
+        </div>
+
+        <!-- MODULE 2: 5 IN 1 -->
+        <div class="bg-gradient-to-br from-cyan-900/40 to-black/40 rounded-xl p-5 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+            <h3 class="text-cyan-400 font-black text-sm tracking-widest mb-4 uppercase text-center border-b border-cyan-500/30 pb-2">5 IN 1</h3>
+            <div class="flex flex-col gap-4 mt-2">
+                <a href="shadowrocket://add/url?url=https%3A%2F%2Fraw.githubusercontent.com%2Fandanh447%2Flocketgold_tool%2Frefs%2Fheads%2Fmain%2Fandanh447free.sgmodule" class="text-white hover:text-cyan-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
+                    <span class="text-xl">🚀</span> Thêm vào Shadowrocket
+                </a>
+                <a href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447free.sgmodule" target="_blank" class="text-white hover:text-cyan-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
+                    <span class="text-xl">🔗</span> 
+                    <span>Mở Link Gốc<br><span class="text-xs text-white/50 font-normal">.sgmodule</span></span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 5. NỘI DUNG CHÍNH (CHỮ & RỒNG BAY) -->
+    <main class="relative flex-1 flex items-center justify-center p-10 h-full overflow-visible z-10">
+        <div class="relative w-full max-w-[1200px] z-20 flex items-center justify-center select-none">
+            <h1 class="absolute text-center text-[10vw] md:text-[130px] font-black uppercase leading-[1.05] tracking-tighter title-glow w-full">
+                SHADOW<br>ANDANH447
+            </h1>
+            <h1 class="relative text-center text-[10vw] md:text-[130px] font-black uppercase leading-[1.05] tracking-tighter title-gradient w-full">
+                SHADOW<br>ANDANH447
+            </h1>
+        </div>
+
+        <!-- Không gian 3D Rồng & Mèo -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="absolute animate-360 flex items-center justify-center">
+                <div class="relative golden-cat-dragon">
+                    <!-- Bé Mèo 🐈 -->
+                    <div class="absolute -top-16 left-1/2 -translate-x-1/2 text-7xl z-10" style="animation: cat-ride 1.5s infinite alternate ease-in-out;">🐈</div>
+                    <!-- Thần Rồng 🐉 -->
+                    <div class="text-[200px] leading-none drop-shadow-[0_0_30px_rgba(255,215,0,0.8)]">🐉</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 6. KỊCH BẢN BẦU TRỜI SAO -->
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        
+        class Star {
+            constructor() {
+                this.reset();
+                this.z = Math.random() * width;
+            }
+            reset() {
+                this.x = (Math.random() - 0.5) * width * 2;
+                this.y = (Math.random() - 0.5) * height * 2;
+                this.z = width;
+                this.size = Math.random() * 1.5 + 0.5; 
+                const colors = ['#ffffff', '#fffb00', '#00ffd5', '#ff00c8'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.z -= 2;
+                if (this.z <= 0) this.reset();
+            }
+            draw() {
+                let x = (this.x / this.z) * width + width/2;
+                let y = (this.y / this.z) * width + height/2;
+                let s = this.size * (width / this.z);
+                
+                if (x < 0 || x > width || y < 0 || y > height) return;
+
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(x, y, s, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < 250; i++) stars.push(new Star());
+        
+        function animateGalaxy() {
+            ctx.clearRect(0, 0, width, height);
+            stars.forEach(s => { s.update(); s.draw(); });
+            requestAnimationFrame(animateGalaxy);
+        }
+        animateGalaxy();
+    </script>
+</body>
+</html>
